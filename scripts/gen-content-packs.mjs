@@ -237,7 +237,7 @@ const V = {
 // Per-vertical hero + about photos (real, relevant, allowlisted images.unsplash.com
 // URLs fetched from the Unsplash API). Baked into the packs so a generated site has
 // real imagery even when the orchestrator's image pipeline crashes. Refresh with:
-//   UNSPLASH_KEY=$(get-secret UNSPLASH_ACCESS_KEY) node scripts/fetch-vertical-images.mjs
+//   npm run images:vertical
 const IMG = {
   "medical": { hero: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?crop=entropy&cs=tinysrgb&fit=max&auto=format&q=80&w=1080", about: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?crop=entropy&cs=tinysrgb&fit=max&auto=format&q=80&w=1080", aboutAlt: "friendly doctor talking with a patient in a bright clinic" },
   "dental": { hero: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3w5MTc1ODN8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBkZW50YWwlMjBjbGluaWMlMjBpbnRlcmlvcnxlbnwxfDB8fHwxNzg3NTg1NjUxfDA&ixlib=rb-4.1.0&q=80&w=1080", about: "https://images.unsplash.com/photo-1606811842243-af7e16970c1f?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3w5MTc1ODN8MHwxfHNlYXJjaHwxfHxzbWlsaW5nJTIwZGVudGlzdCUyMHdpdGglMjBwYXRpZW50fGVufDF8MHx8fDE3ODc1ODU2NTF8MA&ixlib=rb-4.1.0&q=80&w=1080", aboutAlt: "man in white dress shirt sitting on black office rolling chair" },

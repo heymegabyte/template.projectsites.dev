@@ -5,7 +5,10 @@
 // external-host allowlist, so no R2 download is needed.
 //
 // Usage:
-//   UNSPLASH_KEY=$(get-secret UNSPLASH_ACCESS_KEY) node scripts/fetch-vertical-images.mjs
+//   npm run images:vertical
+//
+// The package command injects only UNSPLASH_ACCESS_KEY from this project's
+// root/prod Infisical scope through install.doctor's infisical-workload-run.
 //
 // Then paste the printed `const IMG = {...}` block into gen-content-packs.mjs and run it.
 const KEY = process.env.UNSPLASH_KEY || process.env.UNSPLASH_ACCESS_KEY;

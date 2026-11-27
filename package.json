@@ -32,6 +32,7 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "perf-budget": "node scripts/perf-budget.mjs",
     "hue-rotate": "node scripts/hue-rotate.mjs",
+    "images:vertical": "infisical-workload-run --manifest config/infisical-workloads.json --workload fetch-vertical-images -- node scripts/fetch-vertical-images.mjs",
     "validate:all": "npm run validate:brand && npm run validate:catalog && npm run typecheck && npm run test && npm run prompt-evals && npm run build && npm run perf-budget",
     "validate": "node scripts/build_validators.mjs dist",
     "validate:site": "node scripts/validate-site.mjs",

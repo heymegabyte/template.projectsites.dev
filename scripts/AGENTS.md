@@ -23,6 +23,7 @@
 | `validate-brand.mjs` | Validates `_brand.json` against the Zod schema + soft lint | `npm run validate:brand` |
 | `swap-brand.mjs` | Swap `_brand.json` for an `examples/` preset (with validation + backup) | `npm run brand:swap` |
 | `og-image.mjs` | Generate `public/og-image.png` from brand colors (1200×630 branded card) | `npm run og` |
+| `fetch-vertical-images.mjs` | Fetch curated vertical imagery with project-scoped Infisical credentials | `npm run images:vertical` |
 
 ## Adding a new script
 

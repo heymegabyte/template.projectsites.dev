@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "workloads": [
+    {
+      "id": "fetch-vertical-images",
+      "identityId": "human-session-template-projectsites",
+      "projectId": "b558b4f7-c550-48c6-9d31-3fd596040dcd",
+      "environment": "prod",
+      "secretPath": "/",
+      "principal": {
+        "kind": "public-human",
+        "authMode": "session",
+        "provider": "infisical"
+      },
+      "delivery": "environment",
+      "secrets": [
+        {
+          "secretName": "UNSPLASH_ACCESS_KEY",
+          "environmentVariable": "UNSPLASH_ACCESS_KEY"
+        }
+      ]
+    }
+  ]
+}
