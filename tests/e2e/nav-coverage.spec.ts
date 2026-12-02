@@ -12,8 +12,8 @@
  *   - zero console errors
  *   - axe-core WCAG 2.2 A/AA (color-contrast disabled — tuned per brand tokens)
  *
- * Serial within this file (fullyParallel: false) so that each test
- * navigates from a clean `/` — no shared state bleeds between tests.
+ * Each test uses Playwright’s isolated page fixture. A route failure
+ * must not suppress evidence for the other routes.
  */
 
 import { test, expect } from '@playwright/test';
@@ -66,7 +66,6 @@ async function axeCheck(page: PwPage) {
 
 // ── suite ─────────────────────────────────────────────────────────────────────
 
-test.describe.configure({ mode: 'serial' });
 
 test.describe('Route coverage — nav', () => {
   // ── / (root — Gallery in template mode, Home in customer mode) ──────────────
