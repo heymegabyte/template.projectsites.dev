@@ -3,7 +3,7 @@
 // prerendered route HTML AND no edge HTMLRewriter. Crawlers then read the homepage head on
 // every URL → site collapses to one indexable URL. Fail seo.client_only_head. (checklist #3)
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { htmlFiles, fail } from './lib.mjs';
 
 export function validateSsrHead(dist, root = '.') {
@@ -13,8 +13,11 @@ export function validateSsrHead(dist, root = '.') {
   if (existsSync(sm)) routeCount = (readFileSync(sm, 'utf8').match(/<loc>/g) || []).length;
 
   // 2. How many prerendered route HTML files exist (excluding utility shells)?
-  const UTIL = /(?:^|\/)(?:404|500|offline|index)\.html$/;
-  const prerendered = htmlFiles(dist).filter((f) => !UTIL.test(f)).length;
+  // Utility shells = error pages (404/500/offline) at any depth + the root index.html
+  // (the SPA fallback shell). Nested dist/<route>/index.html ARE per-route documents —
+  // prerender-spa.mjs writes each route to its own directory — so they must count.
+  const UTIL = /(?:^|\/)(?:404|500|offline)\.html$/;
+  const prerendered = htmlFiles(dist).filter((f) => relative(dist, f) !== 'index.html' && !UTIL.test(f)).length;
 
   // 3. SPA catch-all fallback present? (_redirects /* → /index.html)
   const redir = join(dist, '_redirects');
